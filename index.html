@@ -20,6 +20,11 @@
                 let box = document.createElement('div');
                 box.className = 'item';
                 box.innerHTML = shuffleEmojis[i];
+
+                box.onclick = function(){
+                    this.classList.add('boxOpen');
+                }
+
                 document.getElementById('game').appendChild(box);
                 
             }
