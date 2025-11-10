@@ -1,33 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Memory Game</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-        <div class="container">
-            <h2>Memory Game</h2>
-            <div class="game" id="game"></div>
-            <button class="reset" onclick="window.location.reload();"> Reset Game</button>
-        </div>
+    <div class="container">
+        <h2>Memory Game</h2>
+        <div class="game" id="game"></div>
+        <button class="reset" onclick="window.location.reload();"> Reset Game</button>
+    </div>
 
-        <script>
-            const emojis = ['🤬','🤬','😀','😀','🥸','🥸','😶‍🌫️','😶‍🌫️','🤖','🤖','🤩','🤩','🤑','🤑','🫥','🫥'];
-            var shuffleEmojis = emojis.sort(() => (Math.random() > 0.5) ? 2 : -1);
-            for (let i = 0; i < emojis.length; i++) {
-                let box = document.createElement('div');
-                box.className = 'item';
-                box.innerHTML = shuffleEmojis[i];
+    <script>
+        const emojis = ['🤬', '🤬', '😀', '😀', '🥸', '🥸', '😶‍🌫️', '😶‍🌫️', '🤖', '🤖', '🤩', '🤩', '🤑', '🤑', '🫥', '🫥'];
+        var shuffleEmojis = emojis.sort(() => (Math.random() > 0.5) ? 2 : -1);
+        for (let i = 0; i < emojis.length; i++) {
+            let box = document.createElement('div');
+            box.className = 'item';
+            box.innerHTML = shuffleEmojis[i];
+            box.onclick = function () {
+                if (this.classList.contains('boxOpen') || this.classList.contains('boxMatch')) return;
 
-                box.onclick = function(){
-                    this.classList.add('boxOpen');
+                this.classList.add('boxOpen');
+
+                const opened = document.querySelectorAll('.boxOpen');
+
+                if (opened.length === 2) {
+                    // prevent additional clicks while checking
+                    document.querySelectorAll('.item').forEach(el => el.style.pointerEvents = 'none');
+
+                    setTimeout(() => {
+                        if (opened[0].innerHTML === opened[1].innerHTML) {
+                            opened[0].classList.add('boxMatch');
+                            opened[1].classList.add('boxMatch');
+                        }
+
+                        // flip both back (removes the "open" state)
+                        opened[0].classList.remove('boxOpen');
+                        opened[1].classList.remove('boxOpen');
+
+                        // re-enable clicking
+                        document.querySelectorAll('.item').forEach(el => el.style.pointerEvents = '');
+
+                        if (document.querySelectorAll('.boxMatch').length === emojis.length) {
+                            alert('You Win');
+                        }
+                    }, 500);
                 }
-
-                document.getElementById('game').appendChild(box);
-                
             }
-        </script>
+
+            document.getElementById('game').appendChild(box);
+
+        }
+    </script>
 </body>
+
 </html>
