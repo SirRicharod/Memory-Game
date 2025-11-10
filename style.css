@@ -57,6 +57,12 @@ h2 {
     perspective: 500px;
 }
 
+.counter {
+    color: whitesmoke;
+    margin-top: -25px;
+    font-size: 24px;
+}
+
 .item {
     position: relative;
     width: 100px;
