@@ -29,6 +29,16 @@ h2 {
     color: whitesmoke;
     text-transform: uppercase;
     letter-spacing: 0.1em;
+    margin-bottom: -30px;
+}
+
+h3 {
+    font-size: 1.5em;
+    color: greenyellow;
+    text-transform: uppercase;
+    text-decoration: underline;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
 }
 
 .reset {
