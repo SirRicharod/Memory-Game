@@ -18,47 +18,73 @@
     </div>
 
     <script>
+        // Array of emoji pairs for the memory game (8 pairs = 16 cards)
         const emojis = ['🐛', '🐛', '🐢', '🐢', '🐍', '🐍', '🦎', '🦎', '🦖', '🦖', '🦕', '🦕', '🪲', '🪲', '🦗', '🦗'];
-        var shuffleEmojis = emojis.sort(() => (Math.random() > 0.5) ? 2 : -1);
 
+        // Shuffle the emojis randomly for game start
+        // Fisher‑Yates shuffle — unbiased, in-place
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // usage: keep original intact
+        const shuffleEmojis = shuffle(emojis.slice());
+        // Track the number of card flips
         let flipCount = 0;
         const counterEl = document.getElementById('counter');
+
+        // Update the flip counter display
         function updateCounter() {
             counterEl.textContent = 'Flips: ' + flipCount;
         }
 
+        // Create and populate game cards
         for (let i = 0; i < emojis.length; i++) {
+            // Create a card element
             let box = document.createElement('div');
             box.className = 'item';
             box.innerHTML = shuffleEmojis[i];
+
+            // Handle card click events
             box.onclick = function () {
+                // Prevent clicking already opened or matched cards
                 if (this.classList.contains('boxOpen') || this.classList.contains('boxMatch')) return;
 
-                // count this flip and update display
+                // Increment flip count and update display
                 flipCount++;
                 updateCounter();
 
+                // Mark this card as open
                 this.classList.add('boxOpen');
 
+                // Get all currently open cards
                 const opened = document.querySelectorAll('.boxOpen');
 
+                // If two cards are open, check for a match
                 if (opened.length === 2) {
-                    // prevent additional clicks while checking
+                    // Disable all card clicks while checking for match
                     document.querySelectorAll('.item').forEach(el => el.style.pointerEvents = 'none');
 
+                    // Delay to show both cards before checking match
                     setTimeout(() => {
+                        // Check if the two cards match
                         if (opened[0].innerHTML === opened[1].innerHTML) {
                             opened[0].classList.add('boxMatch');
                             opened[1].classList.add('boxMatch');
                         }
 
-                        // flip both back (removes the "open" state)
+                        // Remove the open state from both cards (flip back if no match)
                         opened[0].classList.remove('boxOpen');
                         opened[1].classList.remove('boxOpen');
 
-                        // re-enable clicking
+                        // Re-enable clicking on all cards
                         document.querySelectorAll('.item').forEach(el => el.style.pointerEvents = '');
 
+                        // Check if all cards are matched (game won)
                         if (document.querySelectorAll('.boxMatch').length === emojis.length) {
                             alert('You Win');
                         }
@@ -66,8 +92,8 @@
                 }
             }
 
+            // Add the card to the game board
             document.getElementById('game').appendChild(box);
-
         }
     </script>
 </body>
